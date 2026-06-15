@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Облік заявок</title>
+
+    <link rel="stylesheet" href="style.css" />
+    
+  </head>
+
+  <body>
+
+    <div class="app">
+
+      <!-- header -->
+      <header class="header">
+        <div class="header__left">
+          <div class="header__icon">☎</div>
+
+          <div>
+            <h1>Облік заявок на технічне обслуговування домофонних систем</h1>
+            <p>Локальний веб-додаток для внутрішнього використання</p>
+          </div>
+        </div>
+
+        <div class="user">
+          <div class="user__avatar">A</div>
+          <div>
+            <strong>admin</strong>
+            <span>Адміністратор</span>
+          </div>
+        </div>
+      </header>
+      <!-- main -->
+      <main class="main">
+        <section class="stats">
+          <div class="stat-card">
+            <div class="stat-card__icon blue">📋</div>
+            <div>
+              <p>Всього заявок</p>
+              <strong id="totalCount"></strong>
+              <span>Усі заявки в системі</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card__icon green">📄</div>
+            <div>
+              <p>Нові</p>
+              <strong id="newCount">0</strong>
+              <span>Очікують на обробку</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card__icon yellow">🛠</div>
+            <div>
+              <p>В роботі</p>
+              <strong id="workCount">0</strong>
+              <span>В процесі виконання</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card__icon green">✅</div>
+            <div>
+              <p>Виконані</p>
+              <strong id="doneCount">0</strong>
+              <span>Успішно завершені</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="content">
+          <aside class="form-card">
+            <h2>Додати / редагувати заявку</h2>
+
+            <form id="requestForm">
+              <input type="hidden" id="editId" />
+             
+
+              <div class="form-message hidden" id="formMessage"></div>  <!--   -->
+
+              <div class="form-group">
+                <label for="client">Клієнт</label>
+                <input
+                  type="text"
+                  id="client"
+                  placeholder="Введіть ПІБ або назву організації"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Телефон</label>
+                <input type="text" id="phone" placeholder="+38 (___) ___-__-__" />
+              </div>
+
+              <div class="form-group">
+                <label for="address">Адреса</label>
+                <input
+                  type="text"
+                  id="address"
+                  placeholder="Наприклад: вул. Шевченка, 15"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="problemType">Тип несправності</label>
+                <select id="problemType">
+                  <option value="">Оберіть тип несправності</option>
+                  <option value="Не працює трубка">Не працює трубка</option>
+                  <option value="Відсутній звук">Відсутній звук</option>
+                  <option value="Не відкривається замок">
+                    Не відкривається замок
+                  </option>
+                  <option value="Не працює кнопка виклику">
+                    Не працює кнопка виклику
+                  </option>
+                  <option value="Пошкоджена панель виклику">
+                    Пошкоджена панель виклику
+                  </option>
+                  <option value="Не зчитується ключ">Не зчитується ключ</option>
+                  <option value="Інше">Інше</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="priority">Пріоритет</label>
+                <select id="priority">
+                  <option value="">Оберіть пріоритет</option>
+                  <option value="Низький">Низький</option>
+                  <option value="Середній">Середній</option>
+                  <option value="Високий">Високий</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="master">Майстер</label>
+                <select id="master">
+                  <option value="">Оберіть майстра</option>
+                  <option value="Іваненко С.">Іваненко С.</option>
+                  <option value="Коваленко Д.">Коваленко Д.</option>
+                  <option value="Сидоренко М.">Сидоренко М.</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="status">Статус</label>
+                <select id="status">
+                  <option value="Нова">Нова</option>
+                  <option value="В роботі">В роботі</option>
+                  <option value="Очікує деталі">Очікує деталі</option>
+                  <option value="Виконана">Виконана</option>
+                  <option value="Скасована">Скасована</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="description">Опис проблеми</label>
+                <textarea
+                  id="description"
+                  placeholder="Детально опишіть проблему..."
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                  + Додати заявку
+                </button>
+
+                <button type="button" class="btn btn-light" id="clearBtn">
+                  Очистити
+                </button>
+              </div>
+            </form>
+          </aside>
+
+          <section class="table-card">
+            <div class="filters">
+              <div class="filter-group">
+                <label for="searchInput">Пошук</label>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Пошук за клієнтом, адресою, описом..."
+                />
+              </div>
+
+              <div class="filter-group">
+                <label for="statusFilter">Статус</label>
+                <select id="statusFilter">
+                  <option value="all">Усі статуси</option>
+                  <option value="Нова">Нова</option>
+                  <option value="В роботі">В роботі</option>
+                  <option value="Очікує деталі">Очікує деталі</option>
+                  <option value="Виконана">Виконана</option>
+                  <option value="Скасована">Скасована</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="typeFilter">Тип несправності</label>
+                <select id="typeFilter">
+                  <option value="all">Усі типи</option>
+                  <option value="Не працює трубка">Не працює трубка</option>
+                  <option value="Відсутній звук">Відсутній звук</option>
+                  <option value="Не відкривається замок">
+                    Не відкривається замок
+                  </option>
+                  <option value="Пошкоджена панель виклику">
+                    Пошкоджена панель виклику
+                  </option>
+                </select>
+              </div>
+              
+
+              <div class="filter-group">
+              <label for="priorityFilter">Пріоритет</label>
+              <select id="priorityFilter">
+                <option value="all">Усі пріоритети</option>
+                <option value="Низький">Низький</option>
+                <option value="Середній">Середній</option>
+                <option value="Високий">Високий</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="sortSelect">Сортування</label>
+              <select id="sortSelect">
+                <option value="default">За замовчуванням</option>
+                <option value="date-new">Спочатку нові</option>
+                <option value="date-old">Спочатку старі</option>
+                <option value="priority-high">Спочатку високий пріоритет</option>
+                <option value="priority-low">Спочатку низький пріоритет</option>
+              </select>
+            </div>
+
+              <button class="btn btn-outline" id="resetFiltersBtn">
+                Скинути фільтри
+              </button>
+            </div>
+
+            <div class="table-header">
+              <h2>Список заявок</h2>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>№</th>
+                    <th>Дата</th>
+                    <th>Клієнт</th>
+                    <th>Адреса</th>
+                    <th>Тип несправності</th>
+                    <th>Майстер</th>
+                    <th>Статус</th>
+                    <th>Пріоритет</th>
+                    <th>Дії</th>
+                  </tr>
+                </thead>
+                  <!-- сюда идет список заявок -->
+                <tbody id="requestsTableBody">
+                  <tr>
+                    <td colspan="9" class="empty-message">
+                      Заявки поки що відсутні
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    
+      <div class="modal-overlay hidden" id="confirmModal">
+        <div class="modal">
+          <h3 id="modalTitle">Підтвердження дії</h3>
+          <p id="modalText">Ви дійсно хочете виконати цю дію?</p>
+
+          <div class="modal-actions">
+            <button class="btn btn-light" id="modalCancelBtn">Скасувати</button>
+            <button class="btn btn-primary" id="modalConfirmBtn">Підтвердити</button>
+          </div>
+        </div>
+    </div>
+
+      <div class="modal-overlay hidden" id="detailsModal">
+      <div class="modal modal-large">
+        <h3 id="detailsTitle">Деталі заявки</h3>
+
+        <div class="details-grid" id="detailsContent"></div>
+
+        <div class="modal-actions">
+          <button class="btn btn-light" id="detailsCloseBtn">Закрити</button>
+          <button class="btn btn-primary" id="detailsEditBtn">Редагувати</button>
+        </div>
+      </div>
+    </div>
+
+
+    <script src="js/data.js"></script>
+
+
+    <script src="js/elements.js"></script>
+    <script src="js/helpers.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
